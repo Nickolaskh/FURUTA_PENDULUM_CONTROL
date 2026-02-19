@@ -30,7 +30,7 @@ This project focuses on modeling, simulating, and controlling a **Furuta Pendulu
 | File | Description |
 |------|-------------|
 | `MODEL/` | FILES RELATED TO MODELING PROCESS |
-| `Simulation/` | Simulink models for nonlinear and linearized system simulations |
+| `SIMULATIONS/` | Simulink models for nonlinear and linearized system simulations |
 | `HARDWARE/` | FILES RELATED TO HARDWARE |
 | `README.md` | Project documentation |
 
