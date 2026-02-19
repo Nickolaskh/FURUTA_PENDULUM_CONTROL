@@ -29,9 +29,9 @@ This project focuses on modeling, simulating, and controlling a **Furuta Pendulu
 
 | File | Description |
 |------|-------------|
-| `Furuta_Pendulum_Model.tex` | LaTeX file with derived equations of motion |
-| `Simulink/` | Simulink models for nonlinear and linearized system simulations |
-| `MATLAB/` | MATLAB scripts for PID tuning, LQR design, and simulation plots |
+| `MODEL/` | FILES RELATED TO MODELING PROCESS |
+| `Simulation/` | Simulink models for nonlinear and linearized system simulations |
+| `HARDWARE/` | FILES RELATED TO HARDWARE |
 | `README.md` | Project documentation |
 
 ## Tools and Platforms
