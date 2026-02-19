@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+
+% Math packages
+\usepackage{amsmath, amssymb}
+\usepackage{physics}
+\usepackage{mathtools}
+
+% Formatting
+\usepackage{geometry}
+\geometry{margin=1in}
+
+% Figures (if needed later)
+\usepackage{graphicx}
+
+% Links (for GitHub PDF)
+\usepackage{hyperref}
+
+\title{Modeling and Linearization of the Furuta Pendulum}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\section{System Parameters and Coordinates}
+
+The Furuta pendulum consists of a horizontally rotating arm actuated by a DC motor and a pendulum attached at the arm's end.
+
+\subsection*{Generalized Coordinates}
+\begin{itemize}
+    \item $\theta$: Arm angle about the vertical axis
+    \item $\alpha$: Pendulum angle measured from the upward vertical
+\end{itemize}
+
+\subsection*{Physical Parameters}
+\begin{itemize}
+    \item $m_r$: Rotary arm mass
+    \item $m_p$: Pendulum mass
+    \item $r$: Distance from motor axis to pendulum pivot
+    \item $l$: Distance from pendulum pivot to its center of mass
+    \item $J_T$: Total inertia of motor and arm about the motor axis
+    \item $J_p$: Moment of inertia of the pendulum about its center of mass
+    \item $g$: Gravitational acceleration
+\end{itemize}
+\section{Kinetic Energy}
+
+The total kinetic energy is the sum of the arm's rotational energy and the pendulum's translational and rotational energy.
+
+\subsection*{Arm Kinetic Energy}
+\[
+T_{\text{arm}} = \frac{1}{2} J_T \dot{\theta}^2
+\]
+
+\subsection*{Pendulum Kinetic Energy}
+
+The velocity of the pendulum's center of mass includes contributions from the arm rotation and the pendulum motion:
+\[
+v^2 = (r\dot{\theta})^2 + (l\dot{\alpha})^2 - 2rl\dot{\theta}\dot{\alpha}\cos\alpha
+\]
+
+Thus, the pendulum kinetic energy is:
+\[
+T_{\text{pend}} =
+\frac{1}{2} m_p v^2 + \frac{1}{2} J_p \dot{\alpha}^2
+\]
+
+\subsection*{Total Kinetic Energy}
+\[
+T = \frac{1}{2}(J_T + m_pr^2)\dot{\theta}^2
+    + \frac{1}{2}(J_p + m_pl^2)\dot{\alpha}^2
+    - m_prl\cos\alpha\,\dot{\theta}\dot{\alpha}
+\]
+\section{Potential Energy}
+
+Only the pendulum contributes to the gravitational potential energy. The vertical height of its center of mass is:
+\[
+h = l\cos\alpha
+\]
+
+Thus,
+\[
+V = m_p g l \cos\alpha
+\]
+
+The upright position ($\alpha = 0$) corresponds to maximum potential energy.
+\section{Lagrangian}
+
+The Lagrangian is defined as:
+\[
+\mathcal{L} = T - V
+\]
+
+Substituting the expressions for kinetic and potential energy:
+\[
+\mathcal{L} =
+\frac{1}{2}(J_T + m_pr^2)\dot{\theta}^2
++ \frac{1}{2}(J_p + m_pl^2)\dot{\alpha}^2
+- m_prl\cos\alpha\,\dot{\theta}\dot{\alpha}
+- m_p g l \cos\alpha
+\]
+\section{Euler--Lagrange Equations}
+
+The equations of motion are obtained from:
+\[
+\frac{d}{dt}\left( \frac{\partial \mathcal{L}}{\partial \dot{q}_i} \right)
+- \frac{\partial \mathcal{L}}{\partial q_i}
+= Q_i
+\]
+
+where $q_i \in \{\theta, \alpha\}$ and $Q_i$ are generalized forces.
+\section{Equation of Motion: Arm}
+
+Including motor torque $\tau$ and viscous friction $B_r$:
+\[
+Q_\theta = \tau - B_r\dot{\theta}
+\]
+
+Applying the Euler–Lagrange equation yields:
+\[
+(J_T + m_pr^2)\ddot{\theta}
+- m_prl\cos\alpha\,\ddot{\alpha}
++ m_prl\sin\alpha\,\dot{\alpha}^2
+= \tau - B_r\dot{\theta}
+\]
+\section{Equation of Motion: Pendulum}
+
+Including pendulum friction $B_p$:
+\[
+Q_\alpha = -B_p\dot{\alpha}
+\]
+
+The resulting equation is:
+\[
+(J_p + m_pl^2)\ddot{\alpha}
+- m_prl\cos\alpha\,\ddot{\theta}
+- m_p g l \sin\alpha
+= -B_p\dot{\alpha}
+\]
+\section{Linearization}
+
+The system is linearized about:
+\[
+(\theta,\alpha,\dot{\theta},\dot{\alpha}) = (0,0,0,0) \quad \text{(upright)}
+\]
+
+Using small-angle approximations:
+\[
+\sin\alpha \approx \alpha, \quad \cos\alpha \approx 1
+\]
+
+\subsection*{Linearized Equations (Upright)}
+\[
+(J_T + m_pr^2)\ddot{\theta} - m_prl\ddot{\alpha}
+= \tau - B_r\dot{\theta}
+\]
+
+\[
+(J_p + m_pl^2)\ddot{\alpha} - m_prl\ddot{\theta}
+- m_p g l \alpha
+= -B_p\dot{\alpha}
+\]
+\section{Final State-Space Form}
+
+From the linearized equations about the upright equilibrium:
+\begin{align}
+(J_T + m_p r^2)\ddot{\theta} - m_p r l \ddot{\alpha}
+&= \tau - B_r \dot{\theta} \label{eq:lin_theta} \\
+(J_p + m_p l^2)\ddot{\alpha} - m_p r l \ddot{\theta}
+- m_p g l \alpha
+&= -B_p \dot{\alpha} \label{eq:lin_alpha}
+\end{align}
+
+The motor torque is related to the input voltage by:
+\[
+\tau = \frac{K_T}{R_m} V - \frac{K_T K_m}{R_m}\dot{\theta}
+\]
+
+Substituting this expression for $\tau$ into
+\eqref{eq:lin_theta}--\eqref{eq:lin_alpha} and solving simultaneously
+yields:
+\begin{align}
+\ddot{\theta} &=
+a_{31}\theta + a_{32}\alpha + a_{33}\dot{\theta} + a_{34}\dot{\alpha}
++ b_3 V \\
+\ddot{\alpha} &=
+a_{41}\theta + a_{42}\alpha + a_{43}\dot{\theta} + a_{44}\dot{\alpha}
++ b_4 V
+\end{align}
+
+Define the state vector:
+\[
+x =
+\begin{bmatrix}
+\theta & \alpha & \dot{\theta} & \dot{\alpha}
+\end{bmatrix}^T
+\]
+
+The resulting linear state-space model is:
+\[
+\dot{x} = Ax + BV
+\]
+
+where
+\[
+A =
+\begin{bmatrix}
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1 \\
+0 & a_{32} & a_{33} & a_{34} \\
+0 & a_{42} & a_{43} & a_{44}
+\end{bmatrix},
+\quad
+B =
+\begin{bmatrix}
+0 \\ 0 \\ b_3 \\ b_4
+\end{bmatrix}
+\]
+
+The coefficients $a_{ij}$ and $b_i$ are obtained by substituting the system
+parameters and motor constants into the expressions derived above.
+\end{document}
