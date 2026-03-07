@@ -159,63 +159,47 @@ Using small-angle approximations:
 - m_p g l \alpha
 = -B_p\dot{\alpha}
 \]
-\section{Final State-Space Form}
+\section{State-Space Form}
 
-From the linearized equations about the upright equilibrium:
-\begin{align}
-(J_T + m_p r^2)\ddot{\theta} - m_p r l \ddot{\alpha}
-&= \tau - B_r \dot{\theta} \label{eq:lin_theta} \\
-(J_p + m_p l^2)\ddot{\alpha} - m_p r l \ddot{\theta}
-- m_p g l \alpha
-&= -B_p \dot{\alpha} \label{eq:lin_alpha}
-\end{align}
-
-The motor torque is related to the input voltage by:
-\[
-\tau = \frac{K_T}{R_m} V - \frac{K_T K_m}{R_m}\dot{\theta}
-\]
-
-Substituting this expression for $\tau$ into
-\eqref{eq:lin_theta}--\eqref{eq:lin_alpha} and solving simultaneously
-yields:
-\begin{align}
-\ddot{\theta} &=
-a_{31}\theta + a_{32}\alpha + a_{33}\dot{\theta} + a_{34}\dot{\alpha}
-+ b_3 V \\
-\ddot{\alpha} &=
-a_{41}\theta + a_{42}\alpha + a_{43}\dot{\theta} + a_{44}\dot{\alpha}
-+ b_4 V
-\end{align}
-
-Define the state vector:
+Define the state vector as
 \[
 x =
 \begin{bmatrix}
-\theta & \alpha & \dot{\theta} & \dot{\alpha}
-\end{bmatrix}^T
+\theta \\ \dot{\theta} \\ \alpha \\ \dot{\alpha}
+\end{bmatrix}.
 \]
 
-The resulting linear state-space model is:
+The motor torque is related to the input voltage \(V\) by
 \[
-\dot{x} = Ax + BV
+\tau = \frac{K_T}{R_m} V - \frac{K_T K_m}{R_m}\dot{\theta}.
 \]
 
-where
+Substituting this into the linearized equations of motion, we can express \(\ddot{\theta}\) and \(\ddot{\alpha}\) in terms of the states and input \(V\):
+\[
+\begin{aligned}
+\ddot{\theta} &= a_{21}\theta + a_{22}\dot{\theta} + a_{23}\alpha + a_{24}\dot{\alpha} + b_2 V,\\
+\ddot{\alpha} &= a_{41}\theta + a_{42}\dot{\theta} + a_{43}\alpha + a_{44}\dot{\alpha} + b_4 V.
+\end{aligned}
+\]
+
+The linearized system can then be written in standard state-space form:
+\[
+\dot{x} = Ax + BV,
+\]
+with
 \[
 A =
 \begin{bmatrix}
-0 & 0 & 1 & 0 \\
+0 & 1 & 0 & 0 \\
+a_{21} & a_{22} & a_{23} & a_{24} \\
 0 & 0 & 0 & 1 \\
-0 & a_{32} & a_{33} & a_{34} \\
-0 & a_{42} & a_{43} & a_{44}
-\end{bmatrix},
-\quad
+a_{41} & a_{42} & a_{43} & a_{44}
+\end{bmatrix}, \quad
 B =
 \begin{bmatrix}
-0 \\ 0 \\ b_3 \\ b_4
-\end{bmatrix}
+0 \\ b_2 \\ 0 \\ b_4
+\end{bmatrix}.
 \]
 
-The coefficients $a_{ij}$ and $b_i$ are obtained by substituting the system
-parameters and motor constants into the expressions derived above.
+The coefficients \(a_{ij}\) and \(b_i\) are obtained by solving the linearized equations in terms of the system parameters \(J_T, J_p, m_p, r, l, g, B_r, B_p\) and the motor constants \(K_T, K_m, R_m\).
 \end{document}
